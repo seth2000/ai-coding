@@ -9,23 +9,29 @@ These are **working notes, not documentation**. Each one records what I currentl
 | Note | What it covers | Kind |
 |---|---|---|
 | **[AI Coding Workflows](ai-coding-workflows-guide.md)** | The common failure modes, the Tech Lead vs Product Manager split, a lean `AGENTS.md` with progressive disclosure and ADRs, and a worked .NET + PostgreSQL example | Guide |
-| **[Verification-First AI Coding](verification-first-ai-coding.md)** | Turning "done" into evidence: the evidence ladder, executable acceptance criteria, agent-specific test traps, independent review, and one `verify.sh` that CI also runs | Guide |
+| **[Verification-First AI Coding](verification-first-ai-coding.md)** | Turning "done" into evidence: a multi-dimensional evidence model, executable acceptance criteria, verifier integrity, regression vs acceptance checks, agent-specific test traps, and one `verify.sh` that CI also runs | Guide |
 | **[Context Engineering for Coding Agents](context-engineering-for-coding-agents.md)** | Treating context as a fixed budget: what fills the window, four levers, retrieval discipline, subagents as context firewalls, checkpoints and compaction | Guide |
 | **[Agent Guardrails and Security](agent-guardrails-and-security.md)** | The agent as a confused deputy: untrusted inputs, prompt injection in real repos, sandboxing, egress control, credentials, supply chain, and the merge gate | Guide |
 | **[Asking an Agent for a Code Review](review-requests-for-coding-agents.md)** | Review requests that produce findings instead of approval: the six-part request, an output contract, evidence-seeking questions, a layer split, and four copyable prompts | Guide |
-| **[Multi-Agent Orchestration](multi-agent-orchestration.md)** | When fan-out pays, three topologies, slicing by verifiable unit, the worker brief, fan-in as the real cost, and the failure modes that come with N workers | Guide |
-| **[DeepSeek V4.1 Flash vs Claude Opus 5.5](deepseek-v4.1-flash-vs-opus-5-5.md)** | Prices, context, benchmarks and community tests, plus a planner/worker routing strategy with an honest limitations section | Research note |
+| **[Multi-Agent Orchestration](multi-agent-orchestration.md)** | Why one writer is the default, when fan-out actually pays, three topologies, slicing by verifiable unit, independent acceptance, and the real costs and failure modes of N workers | Guide |
+| **[DeepSeek V4.1 Flash vs Claude Opus 5.5](deepseek-v4.1-flash-vs-opus-5-5.md)** | A dated model snapshot: what was measured at the 1017 checkpoint, what changed when `deepseek-flash` moved to 1214, the current AA v5.1 picture, and an evaluation protocol instead of fixed routing advice | Research note |
+| **[The Obligation Turn](the-obligation-turn.md)** | Why the next bottleneck is keeping promises, not writing code: an obligation ledger, outcome-based autonomy, and retiring scaffolding when models outgrow it | Position note |
+| **[The Priesthood Problem](the-priesthood-problem.md)** | A combined diagnosis, challenger's social contract and Copilot's reply: gated access, wages and capture; enterprise productivity dividends, the Open Transition Fund, wage insurance, shorter hours and a Social Productivity Dividend | Position note |
 
 ## Start here
 
 - **Your AI-assisted project is drifting and you are not sure why** → [AI Coding Workflows](ai-coding-workflows-guide.md), then [Verification-First AI Coding](verification-first-ai-coding.md).
-- **The agent was great last week and seems to be getting worse** → [Context Engineering](context-engineering-for-coding-agents.md). It is almost always context, not the model.
+- **The agent was great last week and seems to be getting worse** → [Context Engineering](context-engineering-for-coding-agents.md). Check context before blaming the model.
 - **You are about to point an agent at a repo with real credentials in it** → [Agent Guardrails and Security](agent-guardrails-and-security.md) first, everything else after.
-- **You want a second opinion on a diff you do not want to read twice** → [Asking an Agent for a Code Review](review-requests-for-coding-agents.md).
-- **You are about to run several agents at the same time** → [Multi-Agent Orchestration](multi-agent-orchestration.md) before you open the second terminal.
-- **You are choosing models, or deciding whether the expensive one is worth it** → [DeepSeek V4.1 Flash vs Claude Opus 5.5](deepseek-v4.1-flash-vs-opus-5-5.md).
+- **You want a fresh-context review that produces findings rather than approval** → [Asking an Agent for a Code Review](review-requests-for-coding-agents.md).
+- **You are about to run several agents at the same time** → [Multi-Agent Orchestration](multi-agent-orchestration.md) before you open the second terminal; start with one writer.
+- **You are choosing models, or deciding whether the expensive one is worth it** → [DeepSeek V4.1 Flash vs Claude Opus 5.5](deepseek-v4.1-flash-vs-opus-5-5.md), then run the protocol on your own tasks.
+- **You can generate changes faster than you can verify and own them** → [The Obligation Turn](the-obligation-turn.md).
+- **You suspect AI is becoming a private priesthood and the gains are not reaching people** → [The Priesthood Problem](the-priesthood-problem.md): the full evidence-based diagnosis followed by a concrete challenger's counter-offer.
 
 The six guides form one argument: **the workflow sets the constraints, verification makes them checkable, context keeps the session able to follow them, and review is how someone other than the author enforces them.** Orchestration is that same loop with several workers; security decides what happens when a constraint fails.
+
+Two position notes follow. [The Obligation Turn](the-obligation-turn.md) argues that when code gets cheap, the scarce good is warranted confidence that a growing set of promises remains true; its practical proposal is an owner-approved obligation ledger measured alongside task success, human attention and production outcomes. [The Priesthood Problem](the-priesthood-problem.md) first sets out the evidence on frontier access, wages, capture and safety, then answers it from the standpoint of an open-weight challenger, integrating Copilot's reply from inside the commercial AI ecosystem: both agree that voluntary goodwill is not enough, and that a beneficiary must put enforceable income, ownership, time and transition provision behind its critique of closed labs.
 
 ## Conventions
 
