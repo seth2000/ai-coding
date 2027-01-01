@@ -1,0 +1,6 @@
+# CPU setup tested on Python 3.13 on 1 Jan 2027.
+# Install torch from the CPU wheel index first; see the script docstring.
+torch==2.9.1
+transformers==5.27.1
+sentence-transformers==5.2.0
+requests==2.34.2

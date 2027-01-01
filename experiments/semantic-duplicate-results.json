@@ -1,0 +1,603 @@
+{
+  "generated_at_utc": "2026-12-31T23:49:36.058283+00:00",
+  "models": {
+    "embeddings": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "nli": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli"
+  },
+  "runtime": {
+    "python": "3.13.14",
+    "numpy": "2.6.0",
+    "torch": "2.9.1+cpu",
+    "transformers": "5.27.1",
+    "sentence_transformers": "5.2.0",
+    "device": "cpu"
+  },
+  "thresholds": {
+    "entailment_min": 0.8,
+    "contradiction_min": 0.8,
+    "note": "Review band chosen for this demonstration, not calibrated thresholds."
+  },
+  "nli_id2label": {
+    "0": "entailment",
+    "1": "neutral",
+    "2": "contradiction"
+  },
+  "summary": {
+    "pairs": 15,
+    "gold_equivalent": 5,
+    "predicted_equivalent": 6,
+    "false_equivalence": [
+      "en-causal-vs-association"
+    ],
+    "missed_equivalence": [],
+    "exact_relation_matches": 12,
+    "relation_mismatches": [
+      {
+        "id": "en-modality",
+        "gold": "b_entails_a",
+        "predicted": "a_entails_b_only"
+      },
+      {
+        "id": "en-causal-vs-association",
+        "gold": "a_entails_b",
+        "predicted": "equivalent_candidate"
+      },
+      {
+        "id": "en-time-horizon",
+        "gold": "different",
+        "predicted": "conflict"
+      }
+    ]
+  },
+  "pairs": [
+    {
+      "id": "en-verbatim",
+      "gold_relation": "equivalent",
+      "a": "Daily walking reduced falls by 20 percent in older adults.",
+      "b": "Daily walking reduced falls by 20 percent in older adults.",
+      "gold_reason": "identical text",
+      "embedding_cosine": 1.0,
+      "nli_a_to_b": {
+        "predicted": "entailment",
+        "p_entailment": 0.995117,
+        "p_neutral": 0.00433,
+        "p_contradiction": 0.000348
+      },
+      "nli_b_to_a": {
+        "predicted": "entailment",
+        "p_entailment": 0.995117,
+        "p_neutral": 0.00433,
+        "p_contradiction": 0.000348
+      },
+      "nli_verdict": "equivalent_candidate",
+      "surface_cues": {
+        "a": {
+          "numbers": [
+            "20"
+          ],
+          "negation_terms": [],
+          "modal_terms": []
+        },
+        "b": {
+          "numbers": [
+            "20"
+          ],
+          "negation_terms": [],
+          "modal_terms": []
+        }
+      }
+    },
+    {
+      "id": "en-paraphrase",
+      "gold_relation": "equivalent",
+      "a": "Daily walking reduced falls by 20 percent in older adults.",
+      "b": "Among older adults, a daily walking routine lowered fall rates by one fifth.",
+      "gold_reason": "synonyms and 20 percent = one fifth",
+      "embedding_cosine": 0.84088,
+      "nli_a_to_b": {
+        "predicted": "entailment",
+        "p_entailment": 0.979004,
+        "p_neutral": 0.009544,
+        "p_contradiction": 0.011345
+      },
+      "nli_b_to_a": {
+        "predicted": "entailment",
+        "p_entailment": 0.939941,
+        "p_neutral": 0.039246,
+        "p_contradiction": 0.020691
+      },
+      "nli_verdict": "equivalent_candidate",
+      "surface_cues": {
+        "a": {
+          "numbers": [
+            "20"
+          ],
+          "negation_terms": [],
+          "modal_terms": []
+        },
+        "b": {
+          "numbers": [],
+          "negation_terms": [],
+          "modal_terms": []
+        }
+      }
+    },
+    {
+      "id": "en-ai-rewrite",
+      "gold_relation": "equivalent",
+      "a": "Daily walking reduced falls by 20 percent in older adults.",
+      "b": "A daily walking regimen cut the incidence of falls by 20% among seniors.",
+      "gold_reason": "same claim, different wording",
+      "embedding_cosine": 0.901923,
+      "nli_a_to_b": {
+        "predicted": "entailment",
+        "p_entailment": 0.994629,
+        "p_neutral": 0.005184,
+        "p_contradiction": 0.00026
+      },
+      "nli_b_to_a": {
+        "predicted": "entailment",
+        "p_entailment": 0.991699,
+        "p_neutral": 0.00782,
+        "p_contradiction": 0.000329
+      },
+      "nli_verdict": "equivalent_candidate",
+      "surface_cues": {
+        "a": {
+          "numbers": [
+            "20"
+          ],
+          "negation_terms": [],
+          "modal_terms": []
+        },
+        "b": {
+          "numbers": [
+            "20%"
+          ],
+          "negation_terms": [],
+          "modal_terms": []
+        }
+      }
+    },
+    {
+      "id": "en-added-detail",
+      "gold_relation": "a_entails_b",
+      "a": "In a 12-month trial, daily walking reduced falls by 20 percent in adults aged 65 or older.",
+      "b": "Daily walking reduced falls in adults aged 65 or older.",
+      "gold_reason": "A adds duration and a magnitude; B is a weaker summary",
+      "embedding_cosine": 0.882121,
+      "nli_a_to_b": {
+        "predicted": "entailment",
+        "p_entailment": 0.994141,
+        "p_neutral": 0.005249,
+        "p_contradiction": 0.000378
+      },
+      "nli_b_to_a": {
+        "predicted": "neutral",
+        "p_entailment": 0.000305,
+        "p_neutral": 0.999512,
+        "p_contradiction": 0.000379
+      },
+      "nli_verdict": "a_entails_b_only",
+      "surface_cues": {
+        "a": {
+          "numbers": [
+            "12",
+            "20",
+            "65"
+          ],
+          "negation_terms": [],
+          "modal_terms": []
+        },
+        "b": {
+          "numbers": [
+            "65"
+          ],
+          "negation_terms": [],
+          "modal_terms": []
+        }
+      }
+    },
+    {
+      "id": "en-scope-narrowing",
+      "gold_relation": "b_entails_a",
+      "a": "Daily walking reduced falls by 20 percent in older adults.",
+      "b": "Daily walking reduced falls by 20 percent in older adults with osteoporosis.",
+      "gold_reason": "B is a narrower population and therefore entails the broader A",
+      "embedding_cosine": 0.907073,
+      "nli_a_to_b": {
+        "predicted": "neutral",
+        "p_entailment": 0.000531,
+        "p_neutral": 0.999023,
+        "p_contradiction": 0.000378
+      },
+      "nli_b_to_a": {
+        "predicted": "entailment",
+        "p_entailment": 0.994141,
+        "p_neutral": 0.005363,
+        "p_contradiction": 0.000371
+      },
+      "nli_verdict": "b_entails_a_only",
+      "surface_cues": {
+        "a": {
+          "numbers": [
+            "20"
+          ],
+          "negation_terms": [],
+          "modal_terms": []
+        },
+        "b": {
+          "numbers": [
+            "20"
+          ],
+          "negation_terms": [],
+          "modal_terms": []
+        }
+      }
+    },
+    {
+      "id": "en-modality",
+      "gold_relation": "b_entails_a",
+      "a": "Daily walking may reduce falls by 20 percent in older adults.",
+      "b": "Daily walking reduces falls by 20 percent in older adults.",
+      "gold_reason": "certainty entails possibility, not the reverse",
+      "embedding_cosine": 0.95357,
+      "nli_a_to_b": {
+        "predicted": "entailment",
+        "p_entailment": 0.865723,
+        "p_neutral": 0.125366,
+        "p_contradiction": 0.009018
+      },
+      "nli_b_to_a": {
+        "predicted": "neutral",
+        "p_entailment": 0.257812,
+        "p_neutral": 0.740234,
+        "p_contradiction": 0.002043
+      },
+      "nli_verdict": "a_entails_b_only",
+      "surface_cues": {
+        "a": {
+          "numbers": [
+            "20"
+          ],
+          "negation_terms": [],
+          "modal_terms": [
+            "may"
+          ]
+        },
+        "b": {
+          "numbers": [
+            "20"
+          ],
+          "negation_terms": [],
+          "modal_terms": []
+        }
+      }
+    },
+    {
+      "id": "en-causal-vs-association",
+      "gold_relation": "a_entails_b",
+      "a": "Daily walking reduces falls by 20 percent in older adults.",
+      "b": "Daily walking is associated with 20 percent fewer falls in older adults.",
+      "gold_reason": "a causal claim entails association, not the reverse",
+      "embedding_cosine": 0.901135,
+      "nli_a_to_b": {
+        "predicted": "entailment",
+        "p_entailment": 0.993652,
+        "p_neutral": 0.005566,
+        "p_contradiction": 0.00072
+      },
+      "nli_b_to_a": {
+        "predicted": "entailment",
+        "p_entailment": 0.994141,
+        "p_neutral": 0.005226,
+        "p_contradiction": 0.000432
+      },
+      "nli_verdict": "equivalent_candidate",
+      "surface_cues": {
+        "a": {
+          "numbers": [
+            "20"
+          ],
+          "negation_terms": [],
+          "modal_terms": []
+        },
+        "b": {
+          "numbers": [
+            "20"
+          ],
+          "negation_terms": [],
+          "modal_terms": []
+        }
+      }
+    },
+    {
+      "id": "en-negation",
+      "gold_relation": "contradiction",
+      "a": "Daily walking reduced falls by 20 percent in older adults.",
+      "b": "Daily walking did not reduce falls by 20 percent in older adults.",
+      "gold_reason": "negation flips the claim",
+      "embedding_cosine": 0.796677,
+      "nli_a_to_b": {
+        "predicted": "contradiction",
+        "p_entailment": 0.000275,
+        "p_neutral": 0.0007,
+        "p_contradiction": 0.999023
+      },
+      "nli_b_to_a": {
+        "predicted": "contradiction",
+        "p_entailment": 0.001095,
+        "p_neutral": 0.001506,
+        "p_contradiction": 0.997559
+      },
+      "nli_verdict": "conflict",
+      "surface_cues": {
+        "a": {
+          "numbers": [
+            "20"
+          ],
+          "negation_terms": [],
+          "modal_terms": []
+        },
+        "b": {
+          "numbers": [
+            "20"
+          ],
+          "negation_terms": [
+            "not"
+          ],
+          "modal_terms": []
+        }
+      }
+    },
+    {
+      "id": "en-number",
+      "gold_relation": "contradiction",
+      "a": "Daily walking reduced falls by 20 percent in older adults.",
+      "b": "Daily walking reduced falls by 12 percent in older adults.",
+      "gold_reason": "different effect magnitude",
+      "embedding_cosine": 0.861427,
+      "nli_a_to_b": {
+        "predicted": "contradiction",
+        "p_entailment": 0.000752,
+        "p_neutral": 0.002106,
+        "p_contradiction": 0.99707
+      },
+      "nli_b_to_a": {
+        "predicted": "contradiction",
+        "p_entailment": 0.00085,
+        "p_neutral": 0.00267,
+        "p_contradiction": 0.996582
+      },
+      "nli_verdict": "conflict",
+      "surface_cues": {
+        "a": {
+          "numbers": [
+            "20"
+          ],
+          "negation_terms": [],
+          "modal_terms": []
+        },
+        "b": {
+          "numbers": [
+            "12"
+          ],
+          "negation_terms": [],
+          "modal_terms": []
+        }
+      }
+    },
+    {
+      "id": "en-time-horizon",
+      "gold_relation": "different",
+      "a": "Daily walking reduced falls by 20 percent over 12 months in older adults.",
+      "b": "Daily walking reduced falls by 20 percent over 24 months in older adults.",
+      "gold_reason": "different follow-up horizons; both could be true over different windows, so not equivalent",
+      "embedding_cosine": 0.971964,
+      "nli_a_to_b": {
+        "predicted": "contradiction",
+        "p_entailment": 0.003233,
+        "p_neutral": 0.016388,
+        "p_contradiction": 0.980469
+      },
+      "nli_b_to_a": {
+        "predicted": "contradiction",
+        "p_entailment": 0.00552,
+        "p_neutral": 0.010239,
+        "p_contradiction": 0.984375
+      },
+      "nli_verdict": "conflict",
+      "surface_cues": {
+        "a": {
+          "numbers": [
+            "12",
+            "20"
+          ],
+          "negation_terms": [],
+          "modal_terms": []
+        },
+        "b": {
+          "numbers": [
+            "20",
+            "24"
+          ],
+          "negation_terms": [],
+          "modal_terms": []
+        }
+      }
+    },
+    {
+      "id": "en-different-outcome",
+      "gold_relation": "different",
+      "a": "Daily walking reduced falls by 20 percent in older adults.",
+      "b": "Daily walking improved balance scores in older adults.",
+      "gold_reason": "different outcome; related topic, not the same proposition",
+      "embedding_cosine": 0.549737,
+      "nli_a_to_b": {
+        "predicted": "neutral",
+        "p_entailment": 0.099182,
+        "p_neutral": 0.891113,
+        "p_contradiction": 0.009766
+      },
+      "nli_b_to_a": {
+        "predicted": "neutral",
+        "p_entailment": 0.001398,
+        "p_neutral": 0.994141,
+        "p_contradiction": 0.004494
+      },
+      "nli_verdict": "unresolved",
+      "surface_cues": {
+        "a": {
+          "numbers": [
+            "20"
+          ],
+          "negation_terms": [],
+          "modal_terms": []
+        },
+        "b": {
+          "numbers": [],
+          "negation_terms": [],
+          "modal_terms": []
+        }
+      }
+    },
+    {
+      "id": "zh-paraphrase",
+      "gold_relation": "equivalent",
+      "a": "每天步行能降低老年人的跌倒风险。",
+      "b": "每日散步可减少老年群体的跌倒风险。",
+      "gold_reason": "语序和用词不同，命题相同",
+      "embedding_cosine": 0.966227,
+      "nli_a_to_b": {
+        "predicted": "entailment",
+        "p_entailment": 0.999023,
+        "p_neutral": 0.000926,
+        "p_contradiction": 0.000114
+      },
+      "nli_b_to_a": {
+        "predicted": "entailment",
+        "p_entailment": 0.999023,
+        "p_neutral": 0.000845,
+        "p_contradiction": 0.000115
+      },
+      "nli_verdict": "equivalent_candidate",
+      "surface_cues": {
+        "a": {
+          "numbers": [],
+          "negation_terms": [],
+          "modal_terms": []
+        },
+        "b": {
+          "numbers": [],
+          "negation_terms": [],
+          "modal_terms": []
+        }
+      }
+    },
+    {
+      "id": "zh-negation",
+      "gold_relation": "contradiction",
+      "a": "每天步行能降低老年人的跌倒风险。",
+      "b": "每天步行不能降低老年人的跌倒风险。",
+      "gold_reason": "否定词改变了真值",
+      "embedding_cosine": 0.744873,
+      "nli_a_to_b": {
+        "predicted": "contradiction",
+        "p_entailment": 0.000135,
+        "p_neutral": 0.000341,
+        "p_contradiction": 0.999512
+      },
+      "nli_b_to_a": {
+        "predicted": "contradiction",
+        "p_entailment": 0.000453,
+        "p_neutral": 0.000815,
+        "p_contradiction": 0.998535
+      },
+      "nli_verdict": "conflict",
+      "surface_cues": {
+        "a": {
+          "numbers": [],
+          "negation_terms": [],
+          "modal_terms": []
+        },
+        "b": {
+          "numbers": [],
+          "negation_terms": [
+            "不能"
+          ],
+          "modal_terms": []
+        }
+      }
+    },
+    {
+      "id": "zh-number",
+      "gold_relation": "contradiction",
+      "a": "康复训练使参与者的跌倒次数减少了20%。",
+      "b": "康复训练使参与者的跌倒次数减少了12%。",
+      "gold_reason": "数字不同，不可互换",
+      "embedding_cosine": 0.859619,
+      "nli_a_to_b": {
+        "predicted": "contradiction",
+        "p_entailment": 0.001725,
+        "p_neutral": 0.001579,
+        "p_contradiction": 0.996582
+      },
+      "nli_b_to_a": {
+        "predicted": "contradiction",
+        "p_entailment": 0.004673,
+        "p_neutral": 0.002718,
+        "p_contradiction": 0.992676
+      },
+      "nli_verdict": "conflict",
+      "surface_cues": {
+        "a": {
+          "numbers": [
+            "20%"
+          ],
+          "negation_terms": [],
+          "modal_terms": []
+        },
+        "b": {
+          "numbers": [
+            "12%"
+          ],
+          "negation_terms": [],
+          "modal_terms": []
+        }
+      }
+    },
+    {
+      "id": "zh-cross-lingual",
+      "gold_relation": "equivalent",
+      "a": "Daily walking reduces the risk of falls in older adults.",
+      "b": "每天步行能降低老年人的跌倒风险。",
+      "gold_reason": "cross-lingual paraphrase of the same claim",
+      "embedding_cosine": 0.919936,
+      "nli_a_to_b": {
+        "predicted": "entailment",
+        "p_entailment": 0.998535,
+        "p_neutral": 0.001263,
+        "p_contradiction": 0.000124
+      },
+      "nli_b_to_a": {
+        "predicted": "entailment",
+        "p_entailment": 0.996094,
+        "p_neutral": 0.003572,
+        "p_contradiction": 0.000224
+      },
+      "nli_verdict": "equivalent_candidate",
+      "surface_cues": {
+        "a": {
+          "numbers": [],
+          "negation_terms": [],
+          "modal_terms": []
+        },
+        "b": {
+          "numbers": [],
+          "negation_terms": [],
+          "modal_terms": []
+        }
+      }
+    }
+  ]
+}
